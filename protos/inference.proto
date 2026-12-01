@@ -1,0 +1,32 @@
+﻿syntax = "proto3";
+
+package llm_grid;
+
+service InferenceGrid {
+  rpc RegisterWorker (WorkerInfo) returns (RegisterAck);
+  rpc ForwardShard (ShardRequest) returns (ShardResponse);
+}
+
+message WorkerInfo {
+  string worker_id = 1;
+  string address = 2;
+  int64 available_memory_mb = 3;
+}
+
+message RegisterAck {
+  bool accepted = 1;
+  int32 shard_rank = 2;
+  int32 world_size = 3;
+}
+
+message ShardRequest {
+  string request_id = 1;
+  repeated int32 token_ids = 2;
+  int32 step = 3;
+}
+
+message ShardResponse {
+  string request_id = 1;
+  repeated float logits = 2;
+  float latency_ms = 3;
+}
