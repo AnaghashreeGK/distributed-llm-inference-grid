@@ -21,7 +21,7 @@ class InferenceWorker:
         start = time.perf_counter()
         x = self.shards["embed.weight"][token_ids].mean(dim=0, keepdim=True)
         qkv = self.tp_engine.column_parallel_forward(x, self.shards["attn.qkv_proj"])
-        hidden = torch.relu(qkv[:, : self.shards["mlp.fc_in"].shape[1]])
+        hidden = torch.relu(qkv[:, : self.shards["lm_head.weight"].shape[1]])
         logits = torch.matmul(hidden, self.shards["lm_head.weight"].t()).squeeze(0)
         latency_ms = (time.perf_counter() - start) * 1000
         return logits.tolist(), latency_ms

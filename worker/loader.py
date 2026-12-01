@@ -16,9 +16,9 @@ class MemoryMappedShardLoader:
         if not os.path.exists(path):
             tensors = {
                 "embed.weight": torch.randn(vocab_size, hidden_size),
-                "attn.qkv_proj": torch.randn(hidden_size, hidden_size * 3),
-                "mlp.fc_in": torch.randn(hidden_size, hidden_size * 4),
-                "mlp.fc_out": torch.randn(hidden_size * 4, hidden_size),
+                "attn.qkv_proj": torch.randn(hidden_size * 3, hidden_size),
+                "mlp.fc_in": torch.randn(hidden_size * 4, hidden_size),
+                "mlp.fc_out": torch.randn(hidden_size, hidden_size * 4),
                 "lm_head.weight": torch.randn(vocab_size, hidden_size),
             }
             save_file(tensors, path)
