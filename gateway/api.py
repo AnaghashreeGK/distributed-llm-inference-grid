@@ -20,3 +20,7 @@ async def websocket_generate(websocket: WebSocket):
     async for chunk in master.generate_stream(req_id, prompt, max_tokens):
         await websocket.send_json(chunk)
     await websocket.close()
+
+@app.get("/health")
+async def health_check():
+    return {"status": "healthy", "workers_connected": len(coordinator.workers)}
