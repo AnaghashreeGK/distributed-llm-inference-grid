@@ -18,3 +18,10 @@ async def run_tests():
 
 if __name__ == "__main__":
     asyncio.run(run_tests())
+
+async def test_sequence_cleanup():
+    kv = AsyncKVCacheManager(block_size=4, max_blocks=4)
+    await kv.allocate_sequence("seq-cleanup", num_tokens=6)
+    assert len(kv.free_blocks) == 2
+    await kv.free_sequence("seq-cleanup")
+    assert len(kv.free_blocks) == 4
