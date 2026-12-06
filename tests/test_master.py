@@ -25,3 +25,9 @@ async def test_sequence_cleanup():
     assert len(kv.free_blocks) == 2
     await kv.free_sequence("seq-cleanup")
     assert len(kv.free_blocks) == 4
+
+async def test_scheduler_queue_drain():
+    sched = ContinuousBatchScheduler(max_batch_size=4)
+    await sched.enqueue(GenerationRequest("r-drain-1", [10, 20], 2))
+    batch = sched.step_schedule()
+    assert len(batch) == 1
