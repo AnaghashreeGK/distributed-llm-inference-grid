@@ -11,3 +11,6 @@ A distributed LLM inference engine built with Python, PyTorch (`torch.distribute
 - `master/` – Coordinator node, continuous batching scheduler, and KV-cache manager
 - `worker/` – Tensor-parallel worker nodes and `safetensors` memory-mapped loader
 - `gateway/` – FastAPI + WebSocket client streaming API
+## Live Demo & Deployment Verification
+- **Server Startup:** python -m uvicorn gateway.api:app --host 127.0.0.1 --port 8000
+- **Benchmark Verification:** python benchmark.py
