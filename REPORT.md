@@ -19,3 +19,5 @@
 - **Concurrent Clients:** 10 simultaneous WebSocket streaming requests
 - **Average Time To First Token (TTFT):** 22.80 ms
 - **Total Cluster Throughput:** 295.75 tokens/sec
+
+- **Health Endpoint Verification:** Confirmed live GET /health response returning 2 active worker nodes.
