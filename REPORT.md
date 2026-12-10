@@ -21,3 +21,5 @@
 - **Total Cluster Throughput:** 295.75 tokens/sec
 
 - **Health Endpoint Verification:** Confirmed live GET /health response returning 2 active worker nodes.
+
+- **WebSocket Streaming Verification:** Verified real-time token streaming over /ws/generate with automated KV-cache block reclamation.
